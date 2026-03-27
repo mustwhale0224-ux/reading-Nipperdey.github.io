@@ -1,0 +1,1096 @@
+<Nipperdey html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nipperdey 生平、著述与联动图谱 | 学术展陈</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text-main: #1a1a1a;
+      --text-muted: #666666;
+      --border-dark: #1a1a1a;
+      --border-light: #e5e5e5;
+      --accent-gray: #fcfcfc;
+      --max-width: 1140px;
+      --serif: "Georgia", "Times New Roman", "Source Han Serif SC", "Noto Serif CJK SC", serif;
+      --sans: "Inter", "Helvetica Neue", "Arial", "PingFang SC", "Noto Sans SC", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: var(--sans);
+      line-height: 1.8;
+      -webkit-font-smoothing: antialiased;
+      padding-top: 86px;
+    }
+
+    section { scroll-margin-top: 110px; }
+
+    .floating-toc {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.06);
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: min(calc(100% - 24px), 980px);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .floating-toc a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: border-color 0.2s, background-color 0.2s, color 0.2s;
+    }
+
+    .floating-toc a:hover {
+      color: var(--text-main);
+      border-color: var(--border-light);
+      background: #ffffff;
+    }
+
+    .floating-toc a.active {
+      color: var(--text-main);
+      border-color: var(--border-dark);
+    }
+
+    .page {
+      width: min(calc(100% - 40px), var(--max-width));
+      margin: 0 auto;
+      padding-bottom: 120px;
+    }
+
+    .hero {
+      padding: 80px 0 60px;
+      border-bottom: 1px solid var(--border-dark);
+      margin-bottom: 40px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .portrait-box {
+      border: 1px solid var(--border-dark);
+      padding: 12px;
+      background: #fff;
+    }
+
+    .portrait-frame {
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      filter: grayscale(100%) contrast(1.1);
+      border: 1px solid var(--border-light);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .portrait-caption {
+      margin-top: 15px;
+      font-family: var(--serif);
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .hero-content .eyebrow {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .hero-content h1 {
+      font-family: var(--serif);
+      font-size: clamp(40px, 5vw, 64px);
+      margin: 0 0 20px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-content .lead {
+      font-size: 18px;
+      color: var(--text-muted);
+      margin-bottom: 30px;
+    }
+
+    .hero-quote {
+      font-family: var(--serif);
+      font-size: 16px;
+      padding: 25px 30px;
+      border: 1px solid var(--border-light);
+      background: var(--accent-gray);
+      margin: 30px 0;
+      font-style: italic;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin: 30px 0;
+    }
+
+    .stat-item {
+      padding: 15px 0;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .stat-item span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .nav-chips {
+      display: flex;
+      gap: 25px;
+      margin-top: 40px;
+    }
+
+    .nav-chips a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .nav-chips a:hover {
+      border-bottom-color: var(--border-dark);
+    }
+
+    .legend-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 80px;
+    }
+
+    .legend-panel {
+      padding: 25px;
+      border: 1px solid var(--border-light);
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .ref-quote {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border: 1px solid var(--border-light);
+      background: var(--accent-gray);
+      font-family: var(--serif);
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-style: italic;
+    }
+
+    .legend-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #000; }
+    .dot.hollow { background: transparent; border: 1px solid #000; }
+
+    .section-title {
+      text-align: center;
+      margin: 100px 0 60px;
+    }
+
+    .section-title h2 {
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 400;
+      display: inline-block;
+      padding: 0 50px 15px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .timeline-container {
+      position: relative;
+      padding: 20px 0;
+    }
+
+    .timeline-container::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border-dark);
+      transform: translateX(-50%);
+    }
+
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 1fr 160px 1fr;
+      margin-bottom: 80px;
+      align-items: start;
+    }
+
+    .year-tag {
+      grid-column: 2;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .year-tag span {
+      background: #fff;
+      padding: 10px 20px;
+      border: 1px solid var(--border-dark);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.05em;
+    }
+
+    .timeline-card {
+      padding: 35px;
+      border: 1px solid var(--border-light);
+      background: #fff;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+
+    .timeline-card .kicker {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    .timeline-card h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      margin: 0 0 15px;
+      line-height: 1.4;
+    }
+
+    .timeline-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .timeline-card ul {
+      margin: 15px 0 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+    .timeline-card ul.small {
+      font-size: 14px;
+    }
+
+    .theory-timeline {
+      position: relative;
+      padding: 10px 0 10px;
+      margin-top: 10px;
+    }
+
+    .theory-timeline::before {
+      content: "";
+      position: absolute;
+      left: 30px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: var(--border-dark);
+    }
+
+    .theory-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      align-items: start;
+      margin-bottom: 34px;
+    }
+
+    .theory-tag {
+      position: relative;
+      z-index: 2;
+      padding-top: 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .theory-tag span {
+      background: #fff;
+      border: 1px solid var(--border-dark);
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      padding: 10px 0;
+      width: 58px;
+      display: inline-flex;
+      justify-content: center;
+    }
+
+    .theory-card {
+      padding: 35px;
+    }
+
+    .grid-box {
+      display: grid;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .grid-2 { grid-template-columns: 1fr 1fr; }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+
+    .panel-card {
+      padding: 40px;
+      border: 1px solid var(--border-light);
+      background: #fff;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+
+    .panel-card h3 {
+      font-family: var(--serif);
+      font-size: 22px;
+      margin: 0 0 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .panel-card p, .panel-card li {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .panel-card ul { padding-left: 20px; }
+    .panel-card li { margin-bottom: 10px; }
+
+    .doc-item {
+      padding: 30px;
+      border: 1px solid var(--border-light);
+      background: var(--accent-gray);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+
+    .doc-year {
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 15px;
+      text-decoration: underline;
+    }
+
+    .doc-item h4 {
+      font-family: var(--serif);
+      font-size: 18px;
+      margin: 0 0 10px;
+      line-height: 1.4;
+    }
+
+    .doc-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 15px;
+      font-style: italic;
+    }
+
+    .doc-notes {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: auto;
+      padding-top: 15px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .case-item {
+      border-left: 5px solid var(--border-dark);
+      padding: 30px;
+      background: #fff;
+      border-top: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      transition: border-color 0.2s, transform 0.1s;
+    }
+
+    .case-type {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: block;
+      letter-spacing: 0.05em;
+    }
+
+    .graph-block {
+      border: 1px solid var(--border-dark);
+      padding: 30px;
+      background: #fff;
+      transition: transform 0.1s;
+    }
+
+    .graph-block svg { width: 100%; height: auto; }
+
+    .graph-info {
+      margin-top: 25px;
+      font-size: 14px;
+      color: var(--text-muted);
+      padding: 20px;
+      background: var(--accent-gray);
+      border-left: 2px solid var(--border-dark);
+      transition: border-color 0.2s, transform 0.1s;
+    }
+
+    /* 统一：可点击卡片的克制反馈 */
+    .timeline-card, .doc-item, .case-item, .panel-card, .legend-panel, .portrait-box, .stat-item, .graph-block, .graph-info, .hero-quote {
+      cursor: pointer;
+    }
+    .timeline-card:hover, .doc-item:hover, .case-item:hover, .panel-card:hover, .legend-panel:hover, .portrait-box:hover, .graph-info:hover, .hero-quote:hover {
+      border-color: var(--border-dark);
+    }
+    .timeline-card:active, .doc-item:active, .case-item:active, .panel-card:active, .legend-panel:active, .portrait-box:active, .graph-block:active, .graph-info:active, .hero-quote:active {
+      transform: translateY(1px);
+    }
+
+    .drawer {
+      position: fixed;
+      right: -450px;
+      top: 0;
+      width: 450px;
+      height: 100%;
+      background: #fff;
+      border-left: 1px solid var(--border-dark);
+      z-index: 1000;
+      padding: 60px 40px;
+      box-shadow: -20px 0 60px rgba(0,0,0,0.05);
+      transition: right 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+      overflow-y: auto;
+    }
+
+    .drawer.open { right: 0; }
+    .drawer-close { position: absolute; top: 25px; right: 25px; cursor: pointer; font-size: 28px; }
+    .drawer h2 { font-family: var(--serif); font-size: 32px; margin-bottom: 25px; }
+    .drawer-content { font-size: 15px; color: var(--text-muted); }
+
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .timeline-container::before { left: 30px; }
+      .timeline-row { grid-template-columns: 60px 1fr; gap: 0; }
+      .year-tag { grid-column: 1; text-align: left; }
+      .timeline-card { grid-column: 2; }
+      .legend-section, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .drawer { width: 100%; right: -100%; }
+      body { padding-top: 98px; }
+      .theory-timeline::before { left: 22px; }
+      .theory-row { grid-template-columns: 64px 1fr; }
+      .theory-tag { justify-content: flex-start; }
+      .theory-tag span { width: 50px; padding: 9px 0; font-size: 13px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="floating-toc" aria-label="目录">
+    <a href="#top" data-section="top">首页</a>
+    <a href="#timeline" data-section="timeline">时间轴</a>
+    <a href="#theory" data-section="theory">理论</a>
+    <a href="#works" data-section="works">著述</a>
+    <a href="#cases" data-section="cases">判例</a>
+    <a href="#graph" data-section="graph">图谱</a>
+  </nav>
+
+  <div class="page" id="top">
+    <header class="hero">
+      <div class="hero-grid">
+        <div class="portrait-box">
+          <div class="portrait-frame">
+            <img src="https://professorenkatalog.uni-koeln.de/fileUpload/download/1d21f220-6e3b-4e88-98ee-06ac993194e2" alt="Hans Carl Nipperdey" />
+          </div>
+          <div class="portrait-caption">Hans Carl Nipperdey<br>1895–1968</div>
+        </div>
+
+        <div class="hero-content">
+          <span class="eyebrow">人物史 × 德国宪法史 × 民法方法论</span>
+          <h1>Hans Carl Nipperdey</h1>
+          <p class="lead">德国现代劳动法之父，私法宪法化先驱。研究包括劳动法、经济法、宪法与一般民法，其中以劳动法成就最为突出，通过大量论文与判决评释深刻影响了劳动法的发展，而且较早系统讨论了私法与宪法的关系。</p>
+          <div class="hero-quote">
+            脚注535：“总体上, 从魏玛共和国时期到纳粹时期再到联邦共和国时期, 尼佩代的方法论具有结构上的连续性”。
+          </div>
+
+          <div class="stats-bar">
+            <div class="stat-item">
+              <strong>图林根—耶拿—科隆—卡塞尔</strong>
+              <span>生平与学术轨迹</span>
+            </div>
+            <div class="stat-item">
+              <strong>民法 / 劳动法 / 基本权利</strong>
+              <span>核心影响与研究领域</span>
+            </div>
+          </div>
+
+          <nav class="nav-chips">
+            <a href="#timeline">时间轴</a>
+            <a href="#theory">理论演进</a>
+            <a href="#works">著述目录</a>
+            <a href="#cases">关键判例</a>
+            <a href="#graph">联动图谱</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <section class="legend-section">
+      <div class="legend-panel">
+        <div class="legend-head"><div class="dot"></div> 左侧：德国历史背景</div>
+        <p>当时德国的制度环境。</p>
+        <div class="ref-quote">参考书籍：<br>
+          Karl Kroeschell, Deutsche Rechtsgeschichte, Bd. 3: seit 1650, 2. Aufl., Opladen: Westdeutscher Verlag, 1993.<br>
+          Karl Kroeschell, Rechtsgeschichte Deutschlands im 20. Jahrhundert, Göttingen: Vandenhoeck &amp; Ruprecht, 1992.</div>
+      </div>
+      <div class="legend-panel">
+        <div class="legend-head"><div class="dot hollow"></div> 右侧：Nipperdey 生平与著述</div>
+        <p>主要节点：出生与成长、耶拿、科隆Ⅰ、科隆Ⅱ（纳粹之后）、卡塞尔。</p>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="section-title"><h2>时间轴</h2></div>
+      <div class="timeline-container">
+        <div class="timeline-row">
+          <div class="year-tag"><span>1895</span></div>
+          <div class="timeline-card" style="grid-column: 1;">
+            <span class="kicker">德国历史背景</span>
+            <h3>德意志帝国晚期：经济飞速发展</h3>
+            <p>19世纪末至20世纪初的帝国德国，经济领域生产力爆发式增长。
+            <p>经济发展重塑了德国的社会结构。此时德意志帝国展现出具有矛盾的现代性：一方面是领先世界的科技、工业和教育体系；另一方面则是依然维持专制色彩的宪法结构和根深蒂固的精英特权 。
+            <p>市民教养阶层（<a href="https://en.wikipedia.org/wiki/Bildungsb%C3%BCrgertum" target="_blank" rel="noopener noreferrer">Bildungsbürgertum</a>）：当时特殊的文化精英阶层，由大学教授、高级官僚、法官、教师、牧师和高层专业人士组成，其社会声望主要基于其学术造诣。
+            </div>
+          <div class="timeline-card" style="grid-column: 3;">
+            <span class="kicker">Stage 1: 出生与成长</span>
+            <h3>出生于 Bad Berka</h3>
+            <p>Hans Carl Nipperdey 于1895年1月21日出生于 Bad Berka（今图林根州），出身于知识市民的新教家庭。其早年成长受家庭背景以及耶拿大学周边政治与学术氛围塑造。</p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="year-tag"><span>1913–1916</span></div>
+          <div class="timeline-card" style="grid-column: 1;">
+            <span class="kicker">德国历史背景</span>
+            <h3>第一次世界大战与学业中断</h3>
+            <p>1914年8月第一次世界大战爆发。数以万计的中学生和大学生在“1914年精神”（<a href="https://en.wikipedia.org/wiki/Spirit_of_1914" target="_blank" rel="noopener noreferrer">Spirit of 1914</a>）的感召下，主动或被动地中断了学业，投入到前线或后方中 。</p>
+            <p>战争造成劳动力市场重大缺口，为维持前线物资供应，德国开始采取行政手段：1916年通过《辅助劳役法》（ Hilfsdienstgesetz）规定，所有17至60岁的德国男性必须参与支持战争的工作；在雇员超过50人的企业中必须建立“工人委员会”和“职员委员会”。虽然工会设计最初为了压制罢工，但是承认了工人阶级的组织权，为后面魏玛宪法奠定了基础。</p>
+          </div>
+          <div class="timeline-card" style="grid-column: 3;">
+            <span class="kicker">Stage 2: 耶拿时期</span>
+            <h3>法学学习、参战与第一次国家考试</h3>
+            <p>自1913年复活节学期起学习法学，主要在耶拿大学；其间因自愿参加第一次世界大战而中断。1916年6月通过第一次国家考试，并在同年完成刑法方向的博士论文。</p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="year-tag"><span>1919–20</span></div>
+          <div class="timeline-card" style="grid-column: 1;">
+            <span class="kicker">德国历史背景</span>
+            <h3>魏玛共和国</h3>
+            <p>1918年德意志帝国的崩溃。魏玛德国在民主宪政与社会冲突中步履维艰。此时社会法迅速发展，劳动法与经济法作为国家重组社会权力、平抑阶级矛盾、应对生存危机的核心机制而走上历史舞台 。</p>
+          </div>
+          <div class="timeline-card" style="grid-column: 3;">
+            <span class="kicker">Stage 2: 耶拿时期</span>
+            <h3>结束实习后转向教授资格论文</h3>
+            <p>1919年结束候补文官实习后，Nipperdey 未参加第二次国家考试，而是投身经济法研究，在 Heinrich Lehmann 与 Justus Wilhelm Hedemann 指导下撰写教授资格论文。</p>
+            <p>1920年以《强制缔约与强制合同》获得教授资格。</p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="year-tag"><span>1925–33</span></div>
+          <div class="timeline-card" style="grid-column: 1;">
+            <span class="kicker">德国历史背景</span>
+            <h3>魏玛时期：宪制实验与社会法发展</h3>
+            <p>此时的魏玛共和国主要从以下方面做出尝试：
+              （1）宪法化社会问题，把结社自由、社会保险、工人参与和财产的社会义务写进宪法，试图缓和阶级冲突；
+              （2）制定劳动法，通过集体契约、谈判自治、企业代表会等，缓和劳资关系；
+              （3）经济法干预，通过强制仲裁、卡特尔规制和公用事业法，试图稳定经济秩序并保障基本生活。</p>
+            <p>但是最终失败了，政治与经济基础崩解.  </p>
+            <p><strong>魏玛是二十世纪德国私法全部后续可能性的切入口。</strong>后来民法需要回答的问题，都在这个时期浮现：19世纪抽象的私法形式如何继续回应日新月异的社会实践，私法自治与组织化社会、形式平等与实质不平等、法典体系与法官续造、契约自由与社会正义、个人权利与经济宪制之间的冲突。</p>
+          </div>
+          <div class="timeline-card" style="grid-column: 3;">
+            <span class="kicker">Stage 3: 科隆Ⅰ</span>
+            <h3>赴科隆任教</h3>
+            <p>1925年获得科隆大学教职并开启职业生涯，在科隆教授民法、商法、经济法和劳动法，并一直留任至1963年荣休。</p>
+            <p>政治上，他被视为少数站在魏玛共和国及其制度一边的共和派法学家之一；1929至1933年间为德国人民党（DVP）成员。</p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="year-tag"><span>1933–45</span></div>
+          <div class="timeline-card" style="grid-column: 1;">
+            <span class="kicker">德国历史背景</span>
+            <h3>纳粹时期与法学系统协调化</h3>
+            <p>1933年希特勒被任命为德国总理，开始纳粹时期。此时德国法学共同体面临着复杂的局面：一方面是大量的犹太裔和自由派学者遭到排斥、驱逐与迫害，学术人才流失；另一方面，许多留在体制内的学者出于政治同情、职业投机或对民族复兴的渴望，主动参与到了这一进程中，形成了法学史上特有的“自我协调”（Selbstgleichschaltung）现象 。</p>
+            <p>纳粹时期对于前述问题给出了错误答案，根本上攻击抽象人格与抽象权利，用“共同体”“民族福利”“具体秩序”“健康民族感情”等概念取代抽象民法概念。</p>
+          </div>
+          <div class="timeline-card" style="grid-column: 3;">
+            <span class="kicker">Stage 3: 科隆Ⅰ 纳粹时期</span>
+            <h3>与纳粹政策的复杂关系</h3>
+            <p>纳粹时期：</p>
+            <ul class="small">
+              <li>尼佩代仍在科隆继续教学，未被排除出大学体制。</li>
+              <li>有受到影响：他反对解雇、驱逐友人和同事，且有犹太家族背景。</li>
+              <li>他并未退出法学体制，仍参与德国法学会，并担任两个委员会主席。</li>
+              <li>总体来说，尼佩代不是国家社会主义的积极鼓吹者，但也并未脱离纳粹体制。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="year-tag"><span>1945–54</span></div>
+          <div class="timeline-card" style="grid-column: 1;">
+            <span class="kicker">德国历史背景</span>
+            <h3>战后清理与联邦德国</h3>
+            <p>1945年5月纳粹投降，德国陷入<a href="https://www.nationalww2museum.org/war/articles/justice-in-post-nazi-western-germany" target="_blank" rel="noopener noreferrer"></a>“零点时刻”（Stunde Null）</a>，需要去纳粹化与重塑德国社会秩序。战后法学共同体在“断裂”与“延续”之间重组。</p>
+          </div>
+          <div class="timeline-card" style="grid-column: 3;">
+            <span class="kicker">Stage 4: 科隆Ⅱ纳粹后</span>
+            <h3>去纳粹化与战后复归</h3>
+            <p>“二战”之后，尼佩代的职业生涯先经历约九个月去纳粹化程序的停顿，最终被正名。此后他恢复在科隆的学术位置，聚焦于联邦德国劳动法与宪法讨论。</p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="year-tag"><span>1954–63</span></div>
+          <div class="timeline-card" style="grid-column: 1;">
+            <span class="kicker">德国历史背景</span>
+            <h3>联邦德国早期：基本法秩序与法官法</h3>
+            <p>50年代的联邦德国，法院在塑造战后劳动法、社会市场经济秩序和基本权利私法效力方面地位上升。</p>
+            <p>这个时期联邦德国民法通过诚实信用、公序良俗、责任结构、风险分配等私法工具把宪法价值带入民法体系中，使民法的发展不断社会化、宪法化，同时维持了私法体系的独立性和稳定性。</p>
+          </div>
+          <div class="timeline-card" style="grid-column: 3;">
+            <span class="kicker">Stage 5: 卡塞尔时期</span>
+            <h3>联邦劳动法院首任院长</h3>
+            <p>1954年至1963年担任设于卡塞尔的联邦劳动法院首任院长。作为院长，他对劳动争议法的塑造具有决定性影响，德国劳动法相当部分由这一时期的法官法发展而成。</p>
+          </div>
+        </div>
+
+        <div class="timeline-row">
+          <div class="year-tag"><span>1963–68</span></div>
+          <div class="timeline-card" style="grid-column: 1;">
+            <span class="kicker">德国历史背景</span>
+            <h3>60年代的历史反思</h3>
+            <p>60年代的联邦德国在经济增长与社会反思中逐渐重新评价纳粹遗产，也开始更系统地检讨大学与法院中战前—战后人员和思想的连续性。</p>
+          </div>
+          <div class="timeline-card" style="grid-column: 3;">
+            <span class="kicker">Stage 5: 卡塞尔时期</span>
+            <h3>退休后仍活跃于学术界，于1968年去世</h3>
+            <p>其政治立场通常被描述为“自由—社会的”（liberal-sozial）。1963年因年龄原因成为荣休教授并从联邦劳动法院院长职位退休，但仍活跃于学术界。1968年11月21日在科隆去世。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="panel-card" style="max-width: 980px; margin: 0 auto 60px;">
+      <h3>小结</h3>
+      <ul>
+        <li>尼佩代研究主要集中于劳动法、经济法、经济宪法、宪法以及一般民法。【脚注498】</li>
+        <li>劳动法地位突出，他被视为德国劳动法学的重要奠基者之一。【脚注499】</li>
+        <li>较早系统讨论私法与宪法的关系，并以“社会市场经济”和“基本权利对私法的直接第三人效力”深刻影响了联邦德国早期法学。【脚注499】</li>
+        <li>其理论始终围绕“私法的社会矫正”展开，只是不同阶段内容不同——魏玛时期强调共同体利益，纳粹时期转向集体优先，联邦共和国时期则尝试以基本权利把“自由”与“社会性”结合起来。【脚注500】</li>
+        <li>主持修订恩内塞鲁兹《民法教科书》总则卷，借此持续塑造民法的方法论与教义学基础。</li>
+      </ul>
+    </div>
+
+    <section id="theory">
+      <div class="section-title"><h2>Nipperdey的理论</h2></div>
+      <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">接下来这一部分主要介绍Nipperdey 如何从民法总论传统内部出发，逐步走向评价法学、价值优先与私法宪法化，最后通过合同自由的限制具体展开其方法论。
+      </p>
+      <div class="theory-timeline">
+        <div class="theory-row">
+          <div class="theory-tag"><span>01</span></div>
+          <article class="timeline-card theory-card">
+            <span class="kicker">理论节点</span>
+            <h3>1. 恩内塞鲁兹的出发点</h3>
+            <p><strong>1.1 恩内塞鲁兹</strong>：尽可能忠于制定法，但是方法论上不教条。</p>
+            <ul>
+              <p>（1）严格受制于制定法（区别于自由法）。</p>
+              <p>（2）同时允许规则之例外，严格限定案例类型，实现法条和社会功能挂钩（区别于概念法）。</p>
+            </ul>
+            <p><strong>1.2 区分“解释”和“法发现”（脚注504）</strong></p>
+            <ul>
+              <p>（1）解释：以主观解释为主，根据文义解释、体系解释与历史解释，并允许在解释框架内引入目的要素考量（引注21）。</p>
+              <p>（2）发现（脚注506）
+                <ul>
+                  <p>1）修正性法发现：立法者认识不足时，我们作为立法者如何安排；</p>
+                  <p>2）补充性法发现：漏洞填补，没有规定由法官补充；</p>
+                </ul>
+              </li>
+            </ul>
+            <p><strong>1.3 法的理想图景（脚注505）</strong></p>
+            <ul>
+              <p>（1）不是一种客观存在的法律层面，而是一种理想的法之观念；</p>
+              <p>（2）实在法仍然是基础，理想图景只在解释、补充和例外修正时发挥作用。</p>
+            </ul>
+          </article>
+        </div>
+
+        <div class="theory-row">
+          <div class="theory-tag"><span>02</span></div>
+          <article class="timeline-card theory-card">
+            <span class="kicker">理论节点</span>
+            <h3>2. 魏玛共和国时期：从体系法学走向评价法学</h3>
+            <p><strong>在恩内塞鲁兹的基础上修改：</strong></p>
+            <p><strong>2.1 从“法的理想图景”转向“法理念”（脚注508）</strong></p>
+            <p>（1）承认制定法之外存在独立客观价值层面——法理想。</p>
+            <p>（2）但是法理想与实在法之间仍然要保持最大限度的一致性，法仍要适应社会变革状态；</p>
+            <p><strong>2.2 解释和法发现框架中引入规范体系的精神、价值和利益平衡（脚注509）</strong></p>
+            <p>（1）体系上是依据客观目的视角研究拟制的立法者意志，但这不是唯一标准；</p>
+            <p>（2）仍然需要考虑其他标准：规范体系的精神、价值和利益平衡；</p>
+            <p>（3）其他标准：宪法是更高位阶的规范，宪法对于私法解释具有控制作用（脚注510）。</p>
+            <p>强调对自由私法进行社会矫正，即考虑集体利益，使法学和司法之间有更大的活动空间。</p>
+            <p><strong>2.3 归入评价法学（脚注511）</strong></p>
+            <p>（1）评价法学成为联邦共和国时期的主流；</p>
+            <p>（2）评价法学内部无法统一，因为内部对于评价标准还是会有分歧；</p>
+            <p>（3）区别于利益法学：</p>
+            <p>　　1）司法、法学和立法者意志的关系不同：利益法学仍以历史立法者意志为重要参照；评价法学更强调司法和法学依据规范体系的客观目的、价值结构与利益平衡进行判断。</p>
+            <p>　　2）漏洞填补不同：利益法学依赖主观解释理论；评价法学强调客观目的标准和价值判断（脚注512）。</p>
+            <p>　　3）法发现不同：利益法学受历史立法理由和既有利益评价的约束；评价法学则将法发现更多建立在客观目的标准之上。</p>
+            <p>（4）客观目的标准应当从何处来？（脚注512）成为评价法学的不同派别。有人认为制定法和宪法之中，有人认为之外也可以。</p>
+          </article>
+        </div>
+
+        <div class="theory-row">
+          <div class="theory-tag"><span>03</span></div>
+          <article class="timeline-card theory-card">
+            <span class="kicker">理论节点</span>
+            <h3>3. 纳粹时期：从社会性评价走向意识形态化的价值优先</h3>
+            <p><strong>3.1 纳粹价值优先</strong></p>
+            <p>表面上仍然承认实在法和立法者意志的重要性，在法律解释和法发现中让“新的法理想”（纳粹世界观）更加优先；一般条款成为纳粹意识形态进入私法的突破口（脚注514）。</p>
+            <p><strong>3.2 正义成为首要目标，私法服从于政治价值（脚注515）</strong></p>
+            <p><strong>3.3 规范体系在结构倒退（脚注516）</strong></p>
+            <p>（1）解释和法发现的框架中，规范原则发挥控制作用，将纳粹价值注入原则中；</p>
+            <p>（2）在私法内部提出私法的原则，和集体、民族社会主义建立联系；</p>
+          </article>
+        </div>
+
+        <div class="theory-row">
+          <div class="theory-tag"><span>04</span></div>
+          <article class="timeline-card theory-card">
+            <span class="kicker">理论节点</span>
+            <h3>4. 联邦共和国时期：《德国基本法》作为私法的“总则”</h3>
+            <p><strong>4.1 继续追踪魏玛共和国时期开始的评价法学</strong></p>
+            <p>（1）联邦德国时期，基本权利作为“法理念的实证化部分”居于中心地位，也是解释原则，宪法成为法秩序的重要解释原则；某些基本权利甚至可以直接作用于私人之间关系，影响请求权基础和法律行为效力（脚注519）。</p>
+            <p>（2）广阔的活动空间 or 实在法的退让：基本权利的表述往往比较抽象、开放，这就给法学和司法带来了广阔的操作空间。例如，人之尊严、一般行动自由这些抽象概念，都可以成为解释和法发现的依据。</p>
+            <p><strong>4.2 转向客观目的论的解释方法</strong></p>
+            <p>（1）使用基本法条文，但不是退向“实证主义”。</p>
+            <p>（2）把原本属于“法理念”或自然法的内容，通过《基本法》加以实证化。</p>
+            <p>（3）此时的控制原则是具体内容上的导向，以人的尊严和个人自由为最高法价值，反对集体主义对私法秩序的主导。</p>
+          </article>
+        </div>
+
+        <div class="theory-row">
+          <div class="theory-tag"><span>05</span></div>
+          <article class="timeline-card theory-card">
+            <span class="kicker">理论节点</span>
+            <h3>5. 尼佩代方法论的典例：合同自由的矫正</h3>
+            <p><strong>5.1 魏玛共和国时期对于工业化社会的问题有所研究</strong></p>
+            <p>（1）强制缔约：战后私法秩序亟需恢复，“对某一特定价值运动的社会利益”是强制缔约的原因。也就是说，强制缔约是对合同自由的限制（脚注525）。</p>
+            <p>（2）推动私法去实现部分公共利益（脚注526）。</p>
+            <p>（3）从方法论的角度看，强制缔约的出发点是社会现实，也就是可以通过社会矫正为法学和司法提供空间（脚注528）。</p>
+            <p><strong>5.2 纳粹时期</strong></p>
+            <p>社会矫正被意识形态化，只有符合共同体利益才符合私法要求，个体自由退居次位，这样的社会矫正是有失妥当的。</p>
+            <p><strong>5.3 联邦共和国时期</strong></p>
+            <p>（1）宪法/基本权利成为社会矫正的中心渊源：基本权利也会直接影响私人法关系。</p>
+            <p>（2）基本权利的意义变迁：动态宪法背景下，要根据现代“大众工业社会”的现实，重新理解基本权利的意义。</p>
+            <p>（3）在一方事实上处于弱势、可能被迫顺服时，宪法中的基本权利就应当直接介入，保护其自由空间。</p>
+            <p>但如果合同双方在法律上和事实上都处于真正平等状态，那么私人自治和合同自由就应当充分展开。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="works">
+      <div class="section-title"><h2>具体著作：出版年份与目录</h2></div>
+      <div class="grid-box grid-3">
+        <div class="doc-item">
+          <span class="doc-year">1931</span>
+          <h4>Lehrbuch des Bürgerlichen Rechts</h4>
+          <div class="doc-meta">Bd. 1: Einleitung, Allgemeiner Teil. 13. Aufl., Marburg 1931</div>
+          <div class="doc-notes">承续 Ludwig Enneccerus 体系的民法总论教科书传统。适合观察 Nipperdey 如何在传统民法总论结构中确立自己的方法与体系位置。</div>
+        </div>
+        <div class="doc-item">
+          <span class="doc-year">1952</span>
+          <h4>Lehrbuch des Bürgerlichen Rechts</h4>
+          <div class="doc-meta">Bd. 1, 14. Aufl., 1. Halbband, Tübingen 1952</div>
+          <div class="doc-notes">战后版本，适合对照观察其民法体系在基本法生效后的变化，特别是总论部分与基本权利秩序的接合方式。</div>
+        </div>
+        <div class="doc-item">
+          <span class="doc-year">1954</span>
+          <h4>Die Würde des Menschen</h4>
+          <div class="doc-meta">Art. 1 Abs. 1 GG 评注，收于《Die Grundrechte》Bd. 2，Berlin 1954，S. 1–50</div>
+          <div class="doc-notes">其关于《基本法》第1条“人的尊严”的重要评注。是理解其战后基本权利理论与私法思维结合的关键文本。</div>
+        </div>
+        <div class="doc-item">
+          <span class="doc-year">1959</span>
+          <h4>Lehrbuch des Bürgerlichen Rechts</h4>
+          <div class="doc-meta">Bd. 1: Einleitung, Allgemeiner Teil. 15. Aufl., 1. Halbband, Tübingen 1959</div>
+          <div class="doc-notes">更成熟的战后版本。若做精读，可重点看第15节与第51—59节，观察其如何把宪法秩序与私法总论结构相连接。</div>
+        </div>
+        <div class="doc-item">
+          <span class="doc-year">1961</span>
+          <h4>Grundrechte und Privatrecht</h4>
+          <div class="doc-meta">Kölner Universitätsreden 24, Krefeld 1961</div>
+          <div class="doc-notes">Nipperdey 基本权利与私法关系论的标志性文本之一。是“直接第三人效力”脉络中极具代表性的节点。</div>
+        </div>
+        <div class="doc-item">
+          <span class="doc-year">1962</span>
+          <h4>Freie Entfaltung der Persönlichkeit</h4>
+          <div class="doc-meta">Art. 2 GG 评注，收于《Die Grundrechte》Bd. 4，Berlin 1962，S. 741–909</div>
+          <div class="doc-notes">在 Art. 2 GG 层面进一步展开人格自由与私法秩序的关系，适合与 1954 年 Art. 1 GG 评注联读。</div>
+        </div>
+      </div>
+
+      <div class="grid-box grid-2">
+        <div class="panel-card">
+          <h3>进阶研究文献</h3>
+          <ul>
+            <li><strong>Thorsten Hollstein</strong>, <em>Die Verfassung als „Allgemeiner Teil“</em>, Tübingen 2007：目前最重要的奠基性研究之一，兼具思想史与私法方法论视角。</li>
+            <li><strong>Klaus Adomeit</strong>, “Hans Carl Nipperdey”：概括性人物条目，适合作为入门索引。</li>
+            <li><strong>Joachim Rückert</strong>, “Hans Carl Nipperdey”：可作为方法史与人物史结合阅读的入口。</li>
+            <li><strong>Martin Siebinger</strong>, “Hans Carl Nipperdey (1895–1968)”：更偏传记性补充。</li>
+          </ul>
+        </div>
+        <div class="panel-card">
+          <h3>方法论阅读提示</h3>
+          <ul>
+            <li>从民法总论切入：看他如何把宪法理解为私法的“总则背景”。</li>
+            <li>从劳动法切入：看其如何通过法院与学说塑造罢工法、企业秩序与集体劳动法边界。</li>
+            <li>从法学史切入：看其在魏玛、纳粹与联邦德国之间的连续与断裂。</li>
+            <li>从人物对读切入：与 Sinzheimer、Hueck、Dürig 和 Lüth 判决并读，更能看出其理论位置。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="cases">
+      <div class="section-title"><h2>关键判例节点</h2></div>
+      <p style="text-align: center; color: var(--text-muted); margin-bottom: 40px;">这里不是简单列举“他参与了哪些案子”，而是抓住那些对其理论位置最有解释力的制度节点：基本权利对私法的效力、联邦劳动法院的判例塑形、以及战后宪法法院对这一方向的修正。</p>
+      <div class="grid-box grid-3">
+        <div class="case-item">
+          <span class="case-type">宪法判决 · 1958</span>
+          <h4>Lüth 判决</h4>
+          <p>1958年联邦宪法法院在 Lüth 案中确认：普通法院若忽视基本权利对民法的一般条款和解释方法的影响，也可能构成基本权利侵害。该判决没有完全采纳 Nipperdey 所代表的“直接第三人效力”路径，而是推动了更具支配力的“客观价值秩序 / 间接第三人效力”框架。</p>
+        </div>
+        <div class="case-item">
+          <span class="case-type">劳动法判例 · 1950s</span>
+          <h4>联邦劳动法院早期罢工法判例</h4>
+          <p>在 Nipperdey 任首任院长时期，联邦劳动法院形成了对罢工权较为严格限制的框架。其影响不限于个别案件，而是塑造了德国战后罢工法的整体方向，包括合法/非法罢工与工会行动边界的区分。</p>
+        </div>
+        <div class="case-item">
+          <span class="case-type">理论争点 · 战后德国</span>
+          <h4>基本权利的 Drittwirkung 争论</h4>
+          <p>围绕基本权利在私人之间关系中的效力，Nipperdey 是战后德国最早、最有代表性的直接效力论者之一；而 Lüth 判决之后，德国法上更具支配力的路向逐渐转向“通过一般条款与解释渗透私法”的间接模式。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="graph">
+      <div class="section-title"><h2>相关人物与事件的联动图谱</h2></div>
+      <div class="graph-block">
+        <div class="graph-wrap">
+          <svg viewBox="0 0 1200 700">
+            <g stroke="#000" stroke-width="0.8" fill="none">
+              <path d="M600 350 L 250 200" />
+              <path d="M600 350 L 950 200" />
+              <path d="M600 350 L 950 500" stroke-dasharray="5 5" />
+              <path d="M600 350 L 250 500" />
+              <path d="M600 350 L 600 100" />
+              <path d="M600 350 L 600 600" />
+            </g>
+            <g fill="#fff" stroke="#000" stroke-width="1.5">
+              <circle cx="600" cy="350" r="80" fill="#000" />
+              <text x="600" y="345" text-anchor="middle" fill="#fff" font-size="20" font-weight="800" stroke="none">NIPPERDEY</text>
+              <text x="600" y="370" text-anchor="middle" fill="#fff" font-size="12" stroke="none">1895–1968</text>
+
+              <rect x="170" y="160" width="160" height="80" />
+              <text x="250" y="195" text-anchor="middle" fill="#000" font-size="14" font-weight="700" stroke="none">Hugo Sinzheimer</text>
+              <text x="250" y="215" text-anchor="middle" fill="#666" font-size="11" stroke="none">魏玛代表/对照</text>
+
+              <rect x="870" y="160" width="160" height="80" />
+              <text x="950" y="195" text-anchor="middle" fill="#000" font-size="14" font-weight="700" stroke="none">Alfred Hueck</text>
+              <text x="950" y="215" text-anchor="middle" fill="#666" font-size="11" stroke="none">合作与对读</text>
+
+              <rect x="870" y="460" width="160" height="80" stroke-dasharray="4 2" />
+              <text x="950" y="495" text-anchor="middle" fill="#000" font-size="14" font-weight="700" stroke="none">Lüth Urteil</text>
+              <text x="950" y="515" text-anchor="middle" fill="#666" font-size="11" stroke="none">1958 · 范式修正</text>
+
+              <rect x="170" y="460" width="160" height="80" />
+              <text x="250" y="495" text-anchor="middle" fill="#000" font-size="14" font-weight="700" stroke="none">卡塞尔 (BAG)</text>
+              <text x="250" y="515" text-anchor="middle" fill="#666" font-size="11" stroke="none">制度化权力</text>
+
+              <rect x="520" y="60" width="160" height="80" />
+              <text x="600" y="95" text-anchor="middle" fill="#000" font-size="14" font-weight="700" stroke="none">Art. 1/2 GG</text>
+              <text x="600" y="115" text-anchor="middle" fill="#666" font-size="11" stroke="none">核心解释资源</text>
+
+              <rect x="520" y="560" width="160" height="80" />
+              <text x="600" y="595" text-anchor="middle" fill="#000" font-size="14" font-weight="700" stroke="none">Privatrecht</text>
+              <text x="600" y="615" text-anchor="middle" fill="#666" font-size="11" stroke="none">私法宪法化</text>
+            </g>
+          </svg>
+        </div>
+        <div class="graph-info">
+          图谱中心是 Nipperdey；上方是其解释资源（Art. 1 / 2 GG），下方是其代表理论文本，左侧是对读人物 Sinzheimer，右上是合作/并行人物 Hueck，右下是对其路径进行修正并重新设定德国主流框架的 Lüth 判决，左下则是其制度影响力集中的联邦劳动法院（卡塞尔）。
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <aside id="sideDrawer" class="drawer" aria-label="侧栏详情">
+    <div class="drawer-close" onclick="closeDrawer()">×</div>
+    <div id="drawerBody" class="drawer-content"></div>
+  </aside>
+
+  <script>
+    function openDrawer(html) {
+      const drawer = document.getElementById('sideDrawer');
+      const body = document.getElementById('drawerBody');
+      body.innerHTML = html;
+      drawer.classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('sideDrawer').classList.remove('open');
+    }
+
+    function pickTitle(el) {
+      const h = el.querySelector('h3, h4');
+      if (h && h.innerText) return h.innerText.trim();
+
+      const strong = el.querySelector('strong');
+      if (strong && strong.innerText) return strong.innerText.trim();
+
+      const legend = el.querySelector('.legend-head');
+      if (legend && legend.innerText) return legend.innerText.trim();
+
+      const kicker = el.querySelector('.kicker');
+      if (kicker && kicker.innerText) return kicker.innerText.trim();
+
+      const cap = el.querySelector('.portrait-caption');
+      if (cap && cap.innerText) return cap.innerText.trim();
+
+      const t = (el.innerText || '').trim().replace(/\s+/g, ' ');
+      return t ? t.slice(0, 32) : '条目';
+    }
+
+    function isClickOnLink(e) {
+      const a = e.target.closest && e.target.closest('a');
+      return !!a;
+    }
+
+    function bindDrawerCards() {
+      const selectors = [
+        '.timeline-card',
+        '.doc-item',
+        '.case-item',
+        '.panel-card',
+        '.legend-panel',
+        '.portrait-box',
+        '.stat-item',
+        '.graph-block',
+        '.graph-info',
+        '.hero-quote'
+      ];
+
+      const nodes = document.querySelectorAll(selectors.join(','));
+      nodes.forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (isClickOnLink(e)) return;
+          const title = pickTitle(el);
+          const content = el.innerHTML;
+          openDrawer(
+            `<h2>${title}</h2><hr style="border:none;border-top:1px solid #000;margin:30px 0;">${content}`
+          );
+        });
+      });
+    }
+
+    bindDrawerCards();
+
+    const tocLinks = Array.from(document.querySelectorAll('.floating-toc a'));
+    const sectionIds = tocLinks
+      .map(a => a.getAttribute('href'))
+      .filter(Boolean)
+      .map(h => h.replace('#', ''))
+      .filter(Boolean);
+
+    const sections = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
+
+    function setActive(id) {
+      tocLinks.forEach(a => {
+        const target = (a.getAttribute('href') || '').replace('#', '');
+        a.classList.toggle('active', target === id);
+      });
+    }
+
+    setActive('top');
+
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter(e => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible && visible.target && visible.target.id) setActive(visible.target.id);
+      }, { root: null, threshold: [0.2, 0.4, 0.6] });
+
+      sections.forEach(s => observer.observe(s));
+    }
+  </script>
+</body>
+</html>
